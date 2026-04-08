@@ -65,32 +65,65 @@ _QUERY = """
 """.format(tabla=_TABLA)
 
 
-def _conectar():
+def _parse_host_port(host_raw: str) -> tuple[str, int]:
+    raw = str(host_raw or "").strip()
+    if "," in raw:
+        h, p = raw.rsplit(",", 1)
+        try:
+            return h.strip(), int(p.strip())
+        except Exception:
+            return h.strip(), 1433
+    return raw, 1433
+
+
+def _cfg_from_env() -> dict[str, str]:
+    return {
+        "sql_host": _HOST_RAW,
+        "sql_user": _USER,
+        "sql_pass": _PASS,
+        "sql_db": _DB,
+    }
+
+
+def _normalize_cfg(cfg: dict | None) -> dict[str, str]:
+    base = _cfg_from_env()
+    if isinstance(cfg, dict):
+        for k in ("sql_host", "sql_user", "sql_pass", "sql_db"):
+            v = cfg.get(k)
+            if v is not None and str(v).strip():
+                base[k] = str(v).strip()
+    return base
+
+
+def _conectar(cfg: dict | None = None):
     """Abre conexión a SQL Server. Lanza excepción si falla."""
     try:
         import pymssql
     except ImportError as e:
         raise RuntimeError("Instala pymssql: pip install pymssql") from e
 
+    c = _normalize_cfg(cfg)
+    host, port = _parse_host_port(c.get("sql_host", ""))
+
     return pymssql.connect(
-        server=_HOST,
-        port=_PORT,
-        user=_USER,
-        password=_PASS,
-        database=_DB,
+        server=host,
+        port=port,
+        user=c.get("sql_user", ""),
+        password=c.get("sql_pass", ""),
+        database=c.get("sql_db", ""),
         timeout=30,
         login_timeout=15,
         charset="UTF-8",
     )
 
 
-def fetch_calibraciones(dias: int = 30) -> pd.DataFrame:
+def fetch_calibraciones(dias: int = 30, conn_cfg: dict | None = None) -> pd.DataFrame:
     """
     Descarga registros de calibración (sin caché Streamlit).
     Usar desde FastAPI / scripts; en UI usar `cargar_calibraciones`.
     """
     try:
-        conn = _conectar()
+        conn = _conectar(conn_cfg)
         query = _QUERY.replace("{dias}", str(dias))
         cur = conn.cursor(as_dict=True)
         cur.execute(query)
@@ -153,10 +186,10 @@ def cargar_calibraciones(dias: int = 30) -> pd.DataFrame:
     return fetch_calibraciones(dias)
 
 
-def test_conexion() -> tuple[bool, str]:
+def test_conexion(conn_cfg: dict | None = None) -> tuple[bool, str]:
     """Verifica la conexión. Devuelve (ok, mensaje)."""
     try:
-        conn = _conectar()
+        conn = _conectar(conn_cfg)
         cur  = conn.cursor()
         cur.execute("SELECT @@VERSION")
         ver = cur.fetchone()[0]

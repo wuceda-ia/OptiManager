@@ -17,6 +17,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           <Link to="/">Inicio</Link>
           <Link to="/dashboard">Cumplimiento</Link>
           <Link to="/formatos">Formatos riego</Link>
+          <Link to="/config/digiproy">Conexión DigiProy</Link>
         </nav>
         <div className="shell-user">
           <span>

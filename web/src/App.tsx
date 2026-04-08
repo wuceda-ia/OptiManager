@@ -5,6 +5,7 @@ import AppShell from "./layout/AppShell";
 import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
 import DashboardPage from "./pages/DashboardPage";
+import DigiproyConnectionPage from "./pages/DigiproyConnectionPage";
 import FormatosMenuPage from "./pages/formatos/FormatosMenuPage";
 import CalibracionPage from "./pages/formatos/CalibracionPage";
 import ModuloPlaceholderPage from "./pages/formatos/ModuloPlaceholderPage";
@@ -62,6 +63,16 @@ export default function App() {
               <RequireAuth>
                 <AppShell>
                   <DashboardPage />
+                </AppShell>
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/config/digiproy"
+            element={
+              <RequireAuth>
+                <AppShell>
+                  <DigiproyConnectionPage />
                 </AppShell>
               </RequireAuth>
             }

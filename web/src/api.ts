@@ -40,6 +40,47 @@ export async function apiHomeKpis() {
   }>;
 }
 
+export type DigiProyConnectionBody = {
+  sql_host: string;
+  sql_user: string;
+  sql_pass: string;
+  sql_db: string;
+};
+
+export async function apiDigiproyConnectionGet() {
+  const r = await fetch("/api/digiproy/connection", { credentials: "include" });
+  if (!r.ok) throw new Error("No autorizado");
+  return r.json() as Promise<{
+    configured: boolean;
+    sql_host: string;
+    sql_user: string;
+    sql_db: string;
+    has_password: boolean;
+  }>;
+}
+
+export async function apiDigiproyConnectionSave(body: DigiProyConnectionBody) {
+  const r = await fetch("/api/digiproy/connection", {
+    method: "POST",
+    headers: jsonHeaders,
+    credentials: "include",
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json() as Promise<{ ok: boolean }>;
+}
+
+export async function apiDigiproyConnectionTest(body: DigiProyConnectionBody) {
+  const r = await fetch("/api/digiproy/connection/test", {
+    method: "POST",
+    headers: jsonHeaders,
+    credentials: "include",
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json() as Promise<{ ok: boolean; message: string }>;
+}
+
 export async function apiDashboardSummary(params: URLSearchParams) {
   const r = await fetch(`/api/dashboard/summary?${params.toString()}`, {
     credentials: "include",

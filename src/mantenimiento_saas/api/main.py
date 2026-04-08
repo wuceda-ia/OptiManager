@@ -40,7 +40,13 @@ from mantenimiento_saas.data.calibracion_aprobaciones import (
     public_aprobacion_meta,
     set_aprobacion,
 )
+from mantenimiento_saas.data.digiproy_connection import (
+    get_user_connection,
+    get_user_connection_public,
+    set_user_connection,
+)
 from mantenimiento_saas.data.service_riego import fetch_calibraciones, slice_calibracion_grupo
+from mantenimiento_saas.data.service_riego import test_conexion as test_conexion_digiproy
 from mantenimiento_saas.ui.render_calibracion import build_formato_html, html_to_pdf_bytes
 
 from mantenimiento_saas.api.dashboard_summary import build_dashboard_summary, default_año
@@ -99,8 +105,16 @@ class CalibracionAprobarBody(BaseModel):
     firma_supervisor: str | None = None
 
 
+class DigiProyConnectionBody(BaseModel):
+    sql_host: str = Field(..., min_length=1, max_length=240)
+    sql_user: str = Field(..., min_length=1, max_length=240)
+    sql_pass: str = Field(..., min_length=1, max_length=240)
+    sql_db: str = Field(..., min_length=1, max_length=240)
+
+
 def _html_calibracion_formato(body: CalibracionFormatoBody, user: dict[str, Any]) -> str:
-    df = fetch_calibraciones(dias=body.dias)
+    conn_cfg = get_user_connection(str(user.get("username") or ""))
+    df = fetch_calibraciones(dias=body.dias, conn_cfg=conn_cfg)
     grp = slice_calibracion_grupo(
         df,
         fundo=body.fundo,
@@ -216,6 +230,38 @@ def api_home_kpis(_user: CurrentUser) -> dict[str, Any]:
     return fetch_home_kpis()
 
 
+@app.get("/api/digiproy/connection")
+def api_digiproy_connection(_user: CurrentUser) -> dict[str, Any]:
+    username = str(_user.get("username") or "")
+    return get_user_connection_public(username)
+
+
+@app.post("/api/digiproy/connection")
+def api_digiproy_connection_save(_user: CurrentUser, body: DigiProyConnectionBody) -> dict[str, Any]:
+    username = str(_user.get("username") or "")
+    set_user_connection(
+        username,
+        sql_host=body.sql_host,
+        sql_user=body.sql_user,
+        sql_pass=body.sql_pass,
+        sql_db=body.sql_db,
+    )
+    return {"ok": True}
+
+
+@app.post("/api/digiproy/connection/test")
+def api_digiproy_connection_test(_user: CurrentUser, body: DigiProyConnectionBody) -> dict[str, Any]:
+    ok, msg = test_conexion_digiproy(
+        {
+            "sql_host": body.sql_host,
+            "sql_user": body.sql_user,
+            "sql_pass": body.sql_pass,
+            "sql_db": body.sql_db,
+        }
+    )
+    return {"ok": bool(ok), "message": str(msg)}
+
+
 @app.get("/api/dashboard/summary")
 def api_dashboard_summary(
     _user: CurrentUser,
@@ -237,7 +283,8 @@ def api_calibraciones(
     _user: CurrentUser,
     dias: int = Query(30, ge=1, le=365),
 ) -> JSONResponse:
-    df = fetch_calibraciones(dias=dias)
+    conn_cfg = get_user_connection(str(_user.get("username") or ""))
+    df = fetch_calibraciones(dias=dias, conn_cfg=conn_cfg)
     rows, error = _df_calib_records(df)
     payload: dict[str, Any] = {"count": len(rows), "dias": dias, "rows": rows}
     if error:
