@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Entorno
+.env
+.env.local
+
+# Sesiones y secreto local (no subir a repositorios públicos)
+.mantenimiento_session_secret
+src/mantenimiento_saas/auth/sessions.json
+src/mantenimiento_saas/auth/active_session.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Artefactos generados (HTML estático)
+# dist/ ya ignorado arriba
+
+# Frontend React (Vite)
+web/node_modules/
+web/dist/
+
+# Datos sensibles (opcional: quitar comentario para ignorar todos los xlsx en data/)
+# data/*.xlsx

@@ -1,0 +1,13 @@
+# Producción (alineado con pyproject.toml)
+streamlit>=1.31.0
+plotly>=5.18.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+bcrypt>=4.1.0
+extra-streamlit-components>=0.1.70
+# PDF del formato de calibración (Streamlit + API): tras pip install, ejecutar:
+#   playwright install chromium
+playwright>=1.40.0
+
+# Desarrollo (opcional): pip install pytest
+# pytest>=7.0

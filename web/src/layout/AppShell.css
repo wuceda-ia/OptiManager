@@ -1,0 +1,79 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f0fdf4;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.shell-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem;
+  background: linear-gradient(135deg, #022c22 0%, #065f46 55%, #059669 100%);
+  color: #ecfdf5;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.shell-brand a {
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.shell-nav {
+  display: flex;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.shell-nav a {
+  color: rgba(241, 245, 249, 0.88);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.shell-nav a:hover {
+  color: #fff;
+}
+
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.shell-user small {
+  opacity: 0.75;
+  font-weight: 500;
+}
+
+.shell-out {
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell-out:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.shell-main {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}

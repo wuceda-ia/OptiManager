@@ -1,0 +1,70 @@
+.fmt-menu h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #022c22;
+  margin: 0 0 0.35rem;
+}
+
+.fmt-sub {
+  color: #64748b;
+  margin: 0 0 1.5rem;
+}
+
+.fmt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.fmt-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.35rem;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  transition: box-shadow 0.15s ease;
+}
+
+.fmt-card.ready {
+  border-color: rgba(52, 211, 153, 0.4);
+  box-shadow: 0 4px 20px rgba(5, 150, 105, 0.08);
+}
+
+.fmt-card:hover {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.fmt-ico {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.fmt-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.fmt-card p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.fmt-badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b45309;
+  background: #fffbeb;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}

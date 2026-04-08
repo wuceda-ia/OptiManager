@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantenimiento · Panel de decisión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --accent2: #3b82f6;
+  --ok: #059669;
+  --warn: #d97706;
+  --bad: #dc2626;
+  --violet: #7c3aed;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 24px rgba(15,23,42,.06);
+  --radius: 12px;
+  --font: "DM Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);font-family:var(--font);color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+
+.viewport{
+  min-height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(6px,1vw,14px);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37,99,235,.08), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(124,58,237,.05), transparent),
+    var(--bg);
+}
+
+/* Marco 16:9 — todo el panel vive aquí */
+.stage{
+  width:min(100vw - 12px, calc((100vh - 24px) * 16 / 9));
+  height:min(100vh - 24px, calc((100vw - 12px) * 9 / 16));
+  max-width:1920px;
+  max-height:1080px;
+  background:var(--surface2);
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(255,255,255,.8) inset;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+.top{
+  flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 16px;
+  background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--violet));
+  display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(37,99,235,.35);
+}
+.brand-mark svg{width:20px;height:20px;fill:#fff}
+.brand h1{font-size:clamp(13px,1.1vw,15px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.brand p{font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar select{
+  font-family:var(--font);font-size:11px;font-weight:600;
+  padding:6px 28px 6px 10px;border-radius:8px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%2364748b' d='M0 0h12L6 8z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;
+}
+.badge-meta{font-family:var(--mono);font-size:9px;color:var(--muted);max-width:200px;text-align:right;line-height:1.35}
+
+.kpis{
+  flex:0 0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  padding:8px 16px;
+  background:rgba(255,255,255,.6);
+  border-bottom:1px solid var(--border);
+}
+.kpi{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:8px 12px;display:flex;flex-direction:column;gap:2px;
+  position:relative;overflow:hidden;
+}
+.kpi::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;
+  background:linear-gradient(180deg,var(--accent),var(--violet));
+}
+.kpi:nth-child(2)::before{background:linear-gradient(180deg,#059669,#10b981)}
+.kpi:nth-child(3)::before{background:linear-gradient(180deg,#d97706,#f59e0b)}
+.kpi:nth-child(4)::before{background:linear-gradient(180deg,#64748b,#94a3b8)}
+.kpi-l{font-size:9px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-left:6px}
+.kpi-v{font-family:var(--mono);font-size:clamp(15px,1.35vw,18px);font-weight:600;padding-left:6px;line-height:1.15}
+.kpi-v.warn{color:var(--warn)}.kpi-v.ok{color:var(--ok)}.kpi-v.bad{color:var(--bad)}
+
+.grid-charts{
+  flex:1 1 auto;
+  min-height:0;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:1fr 1fr;
+  gap:8px;
+  padding:8px 16px;
+}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  box-shadow:0 1px 3px rgba(15,23,42,.04);
+}
+.card-hd{
+  flex:0 0 auto;padding:6px 10px 4px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#fafbfc,#fff);
+}
+.card-t{font-size:11px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.card-s{font-size:9px;color:var(--muted);font-weight:500;margin-top:1px;line-height:1.3}
+.chart{flex:1;min-height:0;width:100%}
+
+.c-plan{grid-column:span 2}
+.c-sup{grid-column:span 2}
+.c-cult{grid-column:span 2}
+.c-fundo{grid-column:span 2}
+.c-mes{grid-column:span 2}
+.c-etapa{grid-column:span 2}
+
+.table-wrap{
+  flex:0 1 auto;
+  max-height:26%;
+  min-height:96px;
+  padding:0 16px 10px;
+  display:flex;flex-direction:column;min-height:0;
+}
+.table-card{
+  flex:1;min-height:0;display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.04);
+}
+.table-card .card-hd{padding:6px 12px}
+.tbl-scroll{overflow:auto;flex:1;min-height:0}
+table{width:100%;border-collapse:collapse;font-size:10px}
+thead th{
+  position:sticky;top:0;z-index:1;
+  text-align:left;padding:6px 8px;font-weight:600;font-size:9px;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  background:#f1f5f9;border-bottom:1px solid var(--border);white-space:nowrap;
+}
+tbody td{padding:5px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:hover{background:#f8fafc}
+.td-name{font-weight:600;font-size:10.5px}
+.td-num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+.bar-cell{min-width:72px}
+.bar-track{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;max-width:100px}
+.bar-fill{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.footer-note{
+  flex:0 0 auto;font-size:9px;color:var(--muted);text-align:center;padding:4px 12px 8px;
+}
+
+@media(max-width:900px){
+  .grid-charts{grid-template-columns:1fr;grid-template-rows:auto;overflow-y:auto}
+  .c-plan,.c-sup,.c-cult,.c-fundo,.c-mes,.c-etapa{grid-column:span 1}
+  .chart{min-height:200px}
+}
+</style>
+</head>
+<body>
+<script type="application/json" id="boot">___DASHBOARD_DATA___</script>
+
+<div class="viewport">
+  <div class="stage" id="stage">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6zm0 2.2l5.5 4.1H6.5L12 5.2zM6 11h12v8H6v-8zm2 2v1h8v-1H8zm0 3v1h5v-1H8z"/></svg>
+        </div>
+        <div>
+          <h1>Panel de decisión · Mantenimiento</h1>
+          <p>Plan vs ejecución · Criticidad · Fundos y etapas</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label for="yr" style="font-size:10px;font-weight:600;color:var(--muted)">Año</label>
+        <select id="yr" title="Año"></select>
+        <span class="badge-meta" id="metaTxt"></span>
+      </div>
+    </header>
+
+    <div class="kpis" id="kpis">
+      <div class="kpi"><span class="kpi-l">Programados</span><span class="kpi-v" id="k1">—</span></div>
+      <div class="kpi"><span class="kpi-l">Ejecutados</span><span class="kpi-v ok" id="k2">—</span></div>
+      <div class="kpi"><span class="kpi-l">Avance global</span><span class="kpi-v warn" id="k3">—</span></div>
+      <div class="kpi"><span class="kpi-l">Brecha vs meta 40%</span><span class="kpi-v bad" id="k4">—</span></div>
+    </div>
+
+    <div class="grid-charts">
+      <article class="card c-plan">
+        <div class="card-hd"><div class="card-t">Avance del plan</div><div class="card-s">Total · críticas · no críticas (% ejecutado / programado)</div></div>
+        <div id="c-plan" class="chart"></div>
+      </article>
+      <article class="card c-sup">
+        <div class="card-hd"><div class="card-t">Supervisores</div><div class="card-s">Programado · ejecutado · % (línea de tendencia)</div></div>
+        <div id="c-sup" class="chart"></div>
+      </article>
+      <article class="card c-cult">
+        <div class="card-hd"><div class="card-t">Cultivos</div><div class="card-s">% cumplimiento por cultivo · referencia meta 40%</div></div>
+        <div id="c-cult" class="chart"></div>
+      </article>
+      <article class="card c-fundo">
+        <div class="card-hd"><div class="card-t">Fundos</div><div class="card-s">Ranking horizontal · zona objetivo</div></div>
+        <div id="c-fundo" class="chart"></div>
+      </article>
+      <article class="card c-mes">
+        <div class="card-hd"><div class="card-t">Avance mensual</div><div class="card-s">Volumen mensual + línea de % cumplimiento</div></div>
+        <div id="c-mes" class="chart"></div>
+      </article>
+      <article class="card c-etapa">
+        <div class="card-hd"><div class="card-t">Etapas del sistema</div><div class="card-s">Mapa de calor de cumplimiento por etapa</div></div>
+        <div id="c-etapa" class="chart"></div>
+      </article>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-card">
+        <div class="card-hd"><div class="card-t">Detalle por fundo</div><div class="card-s">Jornales programados / ejecutados · cumplimiento · desglose ejecutado (preventivo · correctivo · mejora)</div></div>
+        <div class="tbl-scroll"><table><thead><tr>
+          <th>Fundo</th><th>Prog.</th><th>Ejec.</th><th>Cumpl.</th><th>Prev.</th><th>Corr.</th><th>Mej.</th>
+        </tr></thead><tbody id="tb"></tbody></table></div>
+      </div>
+    </div>
+    <p class="footer-note">Actualice datos ejecutando <strong>python build_dashboard_html.py</strong> tras cambiar el Excel.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const META = 40;
+  const fmt = n => new Intl.NumberFormat('es-PE',{maximumFractionDigits:1}).format(n);
+  let DATA;
+  try {
+    DATA = JSON.parse(document.getElementById('boot').textContent);
+  } catch(e) {
+    document.body.innerHTML = '<p style="padding:2rem;font-family:sans-serif">Error al leer datos. Ejecute python build_dashboard_html.py</p>';
+    return;
+  }
+
+  const years = DATA.years || [];
+  const sel = document.getElementById('yr');
+  years.forEach(y => { const o = document.createElement('option'); o.value = y; o.textContent = y; sel.appendChild(o); });
+  if (!years.length) { document.getElementById('metaTxt').textContent = 'Sin años en datos'; return; }
+  sel.value = years[years.length - 1];
+
+  const charts = {};
+
+  function tierClass(p) {
+    if (p >= META) return 'ok';
+    if (p >= META * 0.62) return 'warn';
+    return 'bad';
+  }
+
+  function barColor(p) {
+    if (p >= META) return '#059669';
+    if (p >= META * 0.62) return '#d97706';
+    return '#dc2626';
+  }
+
+  function current() {
+    return DATA.byYear[sel.value];
+  }
+
+  function updateKpis(p) {
+    const s = p.plan;
+    document.getElementById('k1').textContent = fmt(s.plan_total);
+    document.getElementById('k2').textContent = fmt(s.ejec_total);
+    const g = document.getElementById('k3');
+    g.textContent = s.pct_total.toFixed(1) + ' %';
+    g.className = 'kpi-v ' + tierClass(s.pct_total);
+    const gap = META - s.pct_total;
+    const k4 = document.getElementById('k4');
+    k4.textContent = (gap > 0 ? '+' : '') + gap.toFixed(1) + ' pp';
+    k4.className = 'kpi-v ' + (gap > 0 ? 'bad' : 'ok');
+  }
+
+  function optPlan(p) {
+    const s = p.plan;
+    return {
+      animationDuration: 900,
+      animationEasing: 'cubicOut',
+      tooltip: { trigger: 'item', backgroundColor: '#0f172a', borderColor: '#334155', textStyle: { color: '#f8fafc', fontSize: 11 } },
+      series: [
+        {
+          type: 'gauge',
+          center: ['18%', '55%'],
+          radius: '70%',
+          min: 0, max: 100,
+          splitNumber: 5,
+          axisLine: { lineStyle: { width: 10, color: [[0.4, '#fecaca'], [0.7, '#fde68a'], [1, '#bbf7d0']] } },
+          pointer: { width: 4, length: '65%', itemStyle: { color: '#1e293b' } },
+          axisTick: { show: false },
+          splitLine: { distance: -10, length: 10, lineStyle: { color: '#94a3b8' } },
+          axisLabel: { distance: 12, fontSize: 8, color: '#64748b' },
+          detail: { valueAnimation: true, fontSize: 16, fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', offsetCenter: [0, '72%'], formatter: '{value}%' },
+          title: { offsetCenter: [0, '100%'], fontSize: 10, color: '#64748b' },
+          data: [{ value: +s.pct_total.toFixed(1), name: 'Total' }]
+        },
+        {
+          type: 'gauge',
+          center: ['50%', '55%'],
+          radius: '70%',
+          min: 0, max: 100,
+          splitNumber: 5,
+          axisLine: { lineStyle: { width: 10, color: [[0.4, '#fecaca'], [0.7, '#fde68a'], [1, '#bbf7d0']] } },
+          pointer: { width: 4, length: '65%', itemStyle: { color: '#2563eb' } },
+          axisTick: { show: false },
+          splitLine: { distance: -10, length: 10 },
+          axisLabel: { distance: 12, fontSize: 8, color: '#64748b' },
+          detail: { valueAnimation: true, fontSize: 16, fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', offsetCenter: [0, '72%'], formatter: '{value}%' },
+          title: { offsetCenter: [0, '100%'], fontSize: 10, color: '#64748b' },
+          data: [{ value: +s.pct_critico.toFixed(1), name: 'Críticas' }]
+        },
+        {
+          type: 'gauge',
+          center: ['82%', '55%'],
+          radius: '70%',
+          min: 0, max: 100,
+          splitNumber: 5,
+          axisLine: { lineStyle: { width: 10, color: [[0.4, '#fecaca'], [0.7, '#fde68a'], [1, '#bbf7d0']] } },
+          pointer: { width: 4, length: '65%', itemStyle: { color: '#7c3aed' } },
+          axisTick: { show: false },
+          splitLine: { distance: -10, length: 10 },
+          axisLabel: { distance: 12, fontSize: 8, color: '#64748b' },
+          detail: { valueAnimation: true, fontSize: 16, fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', offsetCenter: [0, '72%'], formatter: '{value}%' },
+          title: { offsetCenter: [0, '100%'], fontSize: 10, color: '#64748b' },
+          data: [{ value: +s.pct_no_critico.toFixed(1), name: 'No críticas' }]
+        }
+      ]
+    };
+  }
+
+  function optSup(rows) {
+    const names = rows.map(r => r.Supervisor.split(' ').slice(0,2).join(' '));
+    const prog = rows.map(r => r.Programado);
+    const ejec = rows.map(r => r.Ejecutado);
+    const pct = rows.map(r => +r.Pct.toFixed(1));
+    return {
+      animationDuration: 800,
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: '#0f172a',
+        borderColor: '#334155',
+        textStyle: { color: '#f8fafc', fontSize: 11 },
+        axisPointer: { type: 'cross', crossStyle: { color: '#94a3b8' } }
+      },
+      legend: { data: ['Programado', 'Ejecutado', '% ejecutado'], top: 0, right: 8, textStyle: { fontSize: 10, color: '#64748b' } },
+      grid: { left: 48, right: 52, top: 32, bottom: 36, containLabel: false },
+      xAxis: [{ type: 'category', data: names, axisLabel: { fontSize: 9, color: '#64748b', rotate: 22 }, axisLine: { lineStyle: { color: '#e2e8f0' } } }],
+      yAxis: [
+        { type: 'value', name: 'Jornales', nameTextStyle: { fontSize: 9, color: '#94a3b8' }, splitLine: { lineStyle: { color: '#f1f5f9' } }, axisLabel: { fontSize: 9, color: '#64748b' } },
+        { type: 'value', name: '%', min: 0, max: 100, splitLine: { show: false }, axisLabel: { formatter: '{value}%', fontSize: 9, color: '#0d9488' }, nameTextStyle: { fontSize: 9, color: '#0d9488' } }
+      ],
+      series: [
+        { name: 'Programado', type: 'bar', data: prog, barMaxWidth: 22, itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#cbd5e1'},{offset:1,color:'#94a3b8'}]), borderRadius: [4,4,0,0] } },
+        { name: 'Ejecutado', type: 'bar', data: ejec, barMaxWidth: 22, itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#60a5fa'},{offset:1,color:'#2563eb'}]), borderRadius: [4,4,0,0] } },
+        { name: '% ejecutado', type: 'line', yAxisIndex: 1, data: pct, smooth: true, symbolSize: 8, lineStyle: { width: 3, color: '#0d9488' }, itemStyle: { color: '#0d9488', borderWidth: 2, borderColor: '#fff' }, z: 10 }
+      ]
+    };
+  }
+
+  function optCult(rows) {
+    const y = rows.map(r => r.Cultivo);
+    const v = rows.map(r => +r.Pct.toFixed(1));
+    return {
+      animationDuration: 800,
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f172a', textStyle: { color: '#f8fafc', fontSize: 11 } },
+      grid: { left: 8, right: 48, top: 8, bottom: 8, containLabel: true },
+      xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%', fontSize: 9 }, splitLine: { lineStyle: { color: '#f1f5f9' } } },
+      yAxis: { type: 'category', data: y, axisLabel: { fontSize: 10, fontWeight: 600 }, axisLine: { show: false }, axisTick: { show: false } },
+      series: [{
+        type: 'bar',
+        data: v.map((val, i) => ({
+          value: val,
+          itemStyle: {
+            borderRadius: [0, 6, 6, 0],
+            color: new echarts.graphic.LinearGradient(0,0,1,0,[
+              { offset: 0, color: val >= META ? '#34d399' : val >= META * 0.62 ? '#fbbf24' : '#f87171' },
+              { offset: 1, color: val >= META ? '#059669' : val >= META * 0.62 ? '#d97706' : '#dc2626' }
+            ])
+          }
+        })),
+        label: { show: true, position: 'right', formatter: '{c}%', fontSize: 10, fontWeight: 600, fontFamily: 'JetBrains Mono, monospace', color: '#334155' },
+        markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: '#7c3aed', width: 2 }, data: [{ xAxis: META }], label: { show: true, formatter: 'Meta ' + META + '%', position: 'end', fontSize: 9, color: '#7c3aed' } }
+      }]
+    };
+  }
+
+  function optFundo(rows) {
+    const sorted = [...rows].sort((a,b) => a.Pct - b.Pct);
+    const y = sorted.map(r => r.Fundo);
+    const v = sorted.map(r => +r.Pct.toFixed(1));
+    return {
+      animationDuration: 800,
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: '#0f172a', textStyle: { color: '#f8fafc', fontSize: 11 } },
+      grid: { left: 8, right: 56, top: 8, bottom: 8, containLabel: true },
+      xAxis: { type: 'value', max: 100, axisLabel: { formatter: '{value}%', fontSize: 9 }, splitLine: { lineStyle: { color: '#f1f5f9' } } },
+      yAxis: { type: 'category', data: y, axisLabel: { fontSize: 9, width: 88, overflow: 'truncate' }, axisLine: { show: false }, axisTick: { show: false } },
+      series: [{
+        type: 'bar',
+        data: v.map(val => ({
+          value: val,
+          itemStyle: {
+            borderRadius: [0, 6, 6, 0],
+            color: new echarts.graphic.LinearGradient(0,0,1,0,[
+              { offset: 0, color: barColor(val) + '99' },
+              { offset: 1, color: barColor(val) }
+            ])
+          }
+        })),
+        label: { show: true, position: 'right', formatter: '{c}%', fontSize: 10, fontWeight: 600, fontFamily: 'JetBrains Mono, monospace' },
+        markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: '#7c3aed', width: 2 }, data: [{ xAxis: META }], label: { show: true, formatter: 'Meta ' + META + '%', fontSize: 9, color: '#7c3aed' } }
+      }]
+    };
+  }
+
+  function optMes(rows) {
+    const mes = rows.map(r => r.Mes.slice(0, 3));
+    const prog = rows.map(r => r.Programado);
+    const ejec = rows.map(r => r.Ejecutado);
+    const pct = rows.map((r, i) => (r.Programado > 0 ? 100 * r.Ejecutado / r.Programado : 0));
+    return {
+      animationDuration: 800,
+      tooltip: { trigger: 'axis', backgroundColor: '#0f172a', textStyle: { color: '#f8fafc', fontSize: 11 } },
+      legend: { data: ['Programado', 'Ejecutado', '% mes'], top: 0, right: 4, textStyle: { fontSize: 9, color: '#64748b' } },
+      grid: { left: 44, right: 44, top: 28, bottom: 28, containLabel: false },
+      xAxis: { type: 'category', data: mes, axisLabel: { fontSize: 8, color: '#64748b' }, axisLine: { lineStyle: { color: '#e2e8f0' } } },
+      yAxis: [
+        { type: 'value', name: 'Jorn.', nameTextStyle: { fontSize: 9 }, splitLine: { lineStyle: { color: '#f1f5f9' } }, axisLabel: { fontSize: 8 } },
+        { type: 'value', name: '%', min: 0, max: 100, show: true, splitLine: { show: false }, axisLabel: { formatter: '{value}%', fontSize: 8, color: '#7c3aed' } }
+      ],
+      series: [
+        { name: 'Programado', type: 'bar', data: prog, barMaxWidth: 12, itemStyle: { color: 'rgba(148,163,184,0.45)', borderRadius: [3,3,0,0] } },
+        { name: 'Ejecutado', type: 'bar', data: ejec, barMaxWidth: 12, itemStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#818cf8'},{offset:1,color:'#4f46e5'}]), borderRadius: [3,3,0,0] } },
+        { name: '% mes', type: 'line', yAxisIndex: 1, data: pct.map(x => +x.toFixed(1)), smooth: true, symbol: 'circle', symbolSize: 5, lineStyle: { width: 2.5, color: '#7c3aed' }, itemStyle: { color: '#7c3aed', borderColor: '#fff', borderWidth: 1 }, areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(124,58,237,0.25)'},{offset:1,color:'rgba(124,58,237,0.02)'}]) } }
+      ]
+    };
+  }
+
+  function optEtapa(rows) {
+    const cats = rows.map(r => r.Etapa);
+    const vals = rows.map(r => +r.Pct.toFixed(1));
+    const heat = rows.map((r, i) => [0, i, vals[i]]);
+    return {
+      animationDuration: 800,
+      tooltip: {
+        position: 'top',
+        formatter: p => rows[p.data[1]].Etapa + '<br/>Cumpl.: <b>' + p.data[2] + '%</b>',
+        backgroundColor: '#0f172a',
+        textStyle: { color: '#f8fafc', fontSize: 11 }
+      },
+      grid: { left: 118, right: 56, top: 6, bottom: 6, containLabel: false },
+      xAxis: { type: 'category', data: ['Cumplimiento %'], axisLabel: { show: false }, splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false } },
+      yAxis: { type: 'category', data: cats, axisLabel: { fontSize: 9, width: 112, overflow: 'truncate', lineHeight: 14 }, axisLine: { show: false }, axisTick: { show: false } },
+      visualMap: {
+        min: 0, max: 100, orient: 'vertical', right: 4, top: 'center', itemWidth: 10, itemHeight: 72,
+        inRange: { color: ['#fecaca', '#fde68a', '#86efac'] },
+        text: ['100%', '0'], textStyle: { fontSize: 8, color: '#64748b' }, calculable: false
+      },
+      series: [{
+        type: 'heatmap',
+        data: heat,
+        label: { show: true, formatter: p => p.data[2] + '%', fontSize: 9, fontWeight: 600, fontFamily: 'JetBrains Mono, monospace', color: '#0f172a' },
+        emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,.2)' } }
+      }]
+    };
+  }
+
+  function renderTable(rows) {
+    const tb = document.getElementById('tb');
+    tb.innerHTML = '';
+    rows.forEach(r => {
+      const pct = Math.min(100, Math.max(0, r.Cumplimiento_pct || 0));
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td class="td-name">' + r.Fundo + '</td>' +
+        '<td class="td-num">' + fmt(r.Jornales_programados) + '</td>' +
+        '<td class="td-num">' + fmt(r.Jornales_ejecutados) + '</td>' +
+        '<td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:0%;background:' + barColor(pct) + '"></div></div> <span class="td-num">' + pct.toFixed(1) + '%</span></td>' +
+        '<td class="td-num">' + fmt(r.Ejec_Preventivo) + '</td>' +
+        '<td class="td-num">' + fmt(r.Ejec_Correctivo) + '</td>' +
+        '<td class="td-num">' + fmt(r.Ejec_Mejora) + '</td>';
+      tb.appendChild(tr);
+      const fill = tr.querySelector('.bar-fill');
+      requestAnimationFrame(() => { fill.style.width = pct + '%'; });
+    });
+  }
+
+  function initCharts() {
+    ['c-plan','c-sup','c-cult','c-fundo','c-mes','c-etapa'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) charts[id] = echarts.init(el, null, { renderer: 'canvas' });
+    });
+  }
+
+  function refresh() {
+    const p = current();
+    if (!p) return;
+    document.getElementById('metaTxt').textContent = DATA.meta.source + ' · ' + (DATA.meta.built_at || '');
+    updateKpis(p);
+    charts['c-plan'].setOption(optPlan(p), true);
+    charts['c-sup'].setOption(optSup(p.supervisors), true);
+    charts['c-cult'].setOption(optCult(p.cultivos), true);
+    charts['c-fundo'].setOption(optFundo(p.fundos), true);
+    charts['c-mes'].setOption(optMes(p.mensual), true);
+    charts['c-etapa'].setOption(optEtapa(p.etapas), true);
+    renderTable(p.tabla);
+  }
+
+  initCharts();
+  refresh();
+  sel.addEventListener('change', refresh);
+
+  const ro = new ResizeObserver(() => {
+    Object.values(charts).forEach(c => c && c.resize());
+  });
+  ro.observe(document.getElementById('stage'));
+
+  window.addEventListener('resize', () => Object.values(charts).forEach(c => c && c.resize()));
+})();
+</script>
+</body>
+</html>

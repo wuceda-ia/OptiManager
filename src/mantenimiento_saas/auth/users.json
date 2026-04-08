@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password_hash": "$2b$12$oKC7DfVKPnkpLcJUXLffBuaBCp7LV4mYW24hZMcBJujtWglvAMne2",
+      "name": "Administrador",
+      "role": "admin",
+      "active": true
+    },
+    {
+      "username": "pruebas",
+      "password_hash": "$2b$12$oKC7DfVKPnkpLcJUXLffBuaBCp7LV4mYW24hZMcBJujtWglvAMne2",
+      "name": "Usuario de Pruebas",
+      "role": "viewer",
+      "active": true
+    },
+    {
+      "username": "wuceda",
+      "password_hash": "$2b$12$s1qbKzVKG18jBtDda3ZYKeL4BVBCMks6hXMoKKq4Yq0QIpbQUvJFa",
+      "name": "Willy Uceda",
+      "role": "admin",
+      "active": true
+    }
+  ]
+}

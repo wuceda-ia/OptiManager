@@ -1,0 +1,367 @@
+2026-04-06 21:01:09 | INFO     | mantenimiento_saas | Registro de eventos en D:\dashboard\logs\dashboard.log
+2026-04-06 21:02:08 | INFO     | mantenimiento_saas | Registro de eventos en D:\dashboard\logs\dashboard.log
+2026-04-06 21:02:08 | INFO     | mantenimiento_saas | Registro de eventos en D:\dashboard\logs\dashboard.log
+2026-04-06 21:02:40 | ERROR    | mantenimiento_saas.ui.home_page | KPIs del home (load_base / prepare_frame / mensual)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\home_page.py", line 30, in _load_mant_kpis
+    raw = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:02:40 | ERROR    | mantenimiento_saas.ui.home_page | KPIs del home (load_base / prepare_frame / mensual)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\home_page.py", line 30, in _load_mant_kpis
+    raw = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:03:01 | ERROR    | mantenimiento_saas.ui.home_page | KPIs del home (load_base / prepare_frame / mensual)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\home_page.py", line 30, in _load_mant_kpis
+    raw = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:03:01 | ERROR    | mantenimiento_saas.ui.home_page | KPIs del home (load_base / prepare_frame / mensual)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\home_page.py", line 30, in _load_mant_kpis
+    raw = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:03:03 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:03:03 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:03:39 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:03:39 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 74, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data._reporte_digiproy_src import (
+    ...<4 lines>...
+    )
+  File "D:\dashboard\src\mantenimiento_saas\data\_reporte_digiproy_src.py", line 36, in <module>
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument
+2026-04-06 21:05:09 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:05:09 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:05:46 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 134, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data import _generar_base_v5 as gb
+  File "D:\dashboard\src\mantenimiento_saas\data\_generar_base_v5.py", line 47, in <module>
+    import xlsxwriter
+ModuleNotFoundError: No module named 'xlsxwriter'
+2026-04-06 21:05:46 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 134, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data import _generar_base_v5 as gb
+  File "D:\dashboard\src\mantenimiento_saas\data\_generar_base_v5.py", line 47, in <module>
+    import xlsxwriter
+ModuleNotFoundError: No module named 'xlsxwriter'
+2026-04-06 21:07:07 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:07:07 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:07:09 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:07:09 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:07:53 | ERROR    | mantenimiento_saas.ui.home_page | KPIs del home (load_base / prepare_frame / mensual)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\home_page.py", line 30, in _load_mant_kpis
+    raw = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 134, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data import _generar_base_v5 as gb
+  File "D:\dashboard\src\mantenimiento_saas\data\_generar_base_v5.py", line 47, in <module>
+    import xlsxwriter
+ModuleNotFoundError: No module named 'xlsxwriter'
+2026-04-06 21:07:53 | ERROR    | mantenimiento_saas.ui.home_page | KPIs del home (load_base / prepare_frame / mensual)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\home_page.py", line 30, in _load_mant_kpis
+    raw = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 134, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data import _generar_base_v5 as gb
+  File "D:\dashboard\src\mantenimiento_saas\data\_generar_base_v5.py", line 47, in <module>
+    import xlsxwriter
+ModuleNotFoundError: No module named 'xlsxwriter'
+2026-04-06 21:08:15 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 134, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data import _generar_base_v5 as gb
+  File "D:\dashboard\src\mantenimiento_saas\data\_generar_base_v5.py", line 47, in <module>
+    import xlsxwriter
+ModuleNotFoundError: No module named 'xlsxwriter'
+2026-04-06 21:08:15 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 134, in build_base_mantenimiento_dataframe
+    from mantenimiento_saas.data import _generar_base_v5 as gb
+  File "D:\dashboard\src\mantenimiento_saas\data\_generar_base_v5.py", line 47, in <module>
+    import xlsxwriter
+ModuleNotFoundError: No module named 'xlsxwriter'
+2026-04-06 21:10:14 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:10:14 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:10:47 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 143, in build_base_mantenimiento_dataframe
+    raise FileNotFoundError(
+    ...<2 lines>...
+    )
+FileNotFoundError: No se encontró el Excel del plan: D:\dashboard\data\Planes de Mantenimiento.xlsx. Configure MANTENIMIENTO_PLAN_XLSX o MANTENIMIENTO_SQL_TABLE_PLAN.
+2026-04-06 21:10:47 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 143, in build_base_mantenimiento_dataframe
+    raise FileNotFoundError(
+    ...<2 lines>...
+    )
+FileNotFoundError: No se encontró el Excel del plan: D:\dashboard\data\Planes de Mantenimiento.xlsx. Configure MANTENIMIENTO_PLAN_XLSX o MANTENIMIENTO_SQL_TABLE_PLAN.
+2026-04-06 21:11:38 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:11:38 | INFO     | mantenimiento_saas.data.digiproy_pipeline | Pipeline Digiproy: plan_sql=no cal_sql=no mapas_sql=no ejecutado=BD registro actividades
+2026-04-06 21:12:12 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 143, in build_base_mantenimiento_dataframe
+    raise FileNotFoundError(
+    ...<2 lines>...
+    )
+FileNotFoundError: No se encontró el Excel del plan: D:\dashboard\data\Planes de Mantenimiento.xlsx. Configure MANTENIMIENTO_PLAN_XLSX o MANTENIMIENTO_SQL_TABLE_PLAN.
+2026-04-06 21:12:12 | ERROR    | mantenimiento_saas.ui.streamlit_app | Carga de datos del módulo mantenimiento (SQL o Excel)
+Traceback (most recent call last):
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 157, in main
+    df_raw, src_name = _load_raw_digiproy_sql()
+                       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 281, in __call__
+    return self._get_or_create_cached_value(args, kwargs, spinner_message)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 326, in _get_or_create_cached_value
+    return self._handle_cache_miss(cache, value_key, func_args, func_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lian Alexandre\AppData\Roaming\Python\Python314\site-packages\streamlit\runtime\caching\cache_utils.py", line 385, in _handle_cache_miss
+    computed_value = self._info.func(*func_args, **func_kwargs)
+  File "D:\dashboard\src\mantenimiento_saas\ui\streamlit_app.py", line 74, in _load_raw_digiproy_sql
+    df = load_base()
+  File "D:\dashboard\src\mantenimiento_saas\data\service.py", line 143, in load_base
+    return build_base_mantenimiento_dataframe()
+  File "D:\dashboard\src\mantenimiento_saas\data\digiproy_pipeline.py", line 143, in build_base_mantenimiento_dataframe
+    raise FileNotFoundError(
+    ...<2 lines>...
+    )
+FileNotFoundError: No se encontró el Excel del plan: D:\dashboard\data\Planes de Mantenimiento.xlsx. Configure MANTENIMIENTO_PLAN_XLSX o MANTENIMIENTO_SQL_TABLE_PLAN.

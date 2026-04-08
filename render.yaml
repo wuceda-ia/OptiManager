@@ -1,0 +1,15 @@
+# Blueprint Render: https://render.com/docs/blueprint-spec
+# Tras conectar el repo, define en el panel (o aquí) MANTENIMIENTO_SESSION_SECRET
+# y los secretos de tu negocio. Cada push a la rama enlazada puede redesplegar solo.
+
+services:
+  - type: web
+    name: mantenimiento-saas
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: MANTENIMIENTO_SESSION_SECRET
+        sync: false

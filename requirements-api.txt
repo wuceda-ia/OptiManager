@@ -1,0 +1,7 @@
+# API REST para el frontend React (instalar además de requirements.txt)
+# El endpoint /api/calibraciones/formato.pdf necesita playwright + chromium (ver requirements.txt).
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# TestClient de FastAPI
+httpx>=0.26.0
